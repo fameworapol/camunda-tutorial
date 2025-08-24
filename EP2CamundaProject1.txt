@@ -1,0 +1,129 @@
+บทเรียนนี้เราจะมาสร้าง **Camunda Spring Boot Application** ด้วย **Camunda Initializer** และเปิดโปรเจกต์ใน **IntelliJ IDEA** กันครับ
+
+---
+
+### **ขั้นตอนที่ 1: ใช้ Camunda Initializer**
+
+---
+
+อันดับแรก เราจะเปิด **Camunda Initializer** โดยใช้ลิงก์ที่ให้มา ซึ่งจะนำเราไปที่หน้าเว็บ **Camunda Automation Platform 7 Initializer**
+
+จากหน้านี้ เราจะทำการตั้งค่าดังนี้:
+
+* **Group:** ตั้งชื่อ Group สำหรับแอปพลิเคชันของเรา เช่น `bank-service-application`
+* **Artifact:** ตั้งชื่อ Artifact เช่น `bank-service-application`
+* **Version:** ใช้เวอร์ชัน `7.22.0`
+* **Spring Boot Version:** ใช้เวอร์ชัน `3.3.3`
+* **Database:** เลือก **H2 database on disk**
+* **Properties:** เลือกคุณสมบัติต่างๆ ที่จำเป็น:
+    * **REST API:** สำหรับการเรียกใช้ Processes และ Services ผ่าน **HTTP**
+    * **Web Apps:** เพื่อใช้งาน **Tasklist, Cockpit,** และ **Admin UI**
+    * **Spin:** สำหรับการทำงานกับข้อมูลที่มีโครงสร้างอย่าง **XML** และ **JSON** ในกระบวนการ **BPMN**
+    * **Assert:** เพื่อใช้ในการทดสอบแอปพลิเคชัน
+    * **Web:** เพื่อรองรับ **HTTP** และ **Web Controller**
+
+จากนั้นให้คลิกปุ่มสีส้ม **"Generate project"** ซึ่งจะดาวน์โหลดไฟล์ **.zip** ที่มีโครงสร้างและไฟล์ที่จำเป็นทั้งหมดสำหรับแอปพลิเคชันของเรา
+
+---
+
+### **ขั้นตอนที่ 2: เปิดโปรเจกต์ใน IntelliJ IDEA**
+
+---
+
+เมื่อดาวน์โหลดไฟล์ **.zip** มาแล้ว ให้แตกไฟล์ออกมา จากนั้นเปิดโปรแกรม **IntelliJ IDEA** แล้วเลือก **New Project from Existing Source** เลือกไฟล์ `pom.xml` ภายในโฟลเดอร์ `bank-service-application` ที่เราเพิ่งแตกไฟล์ออกมา
+
+เมื่อโปรเจกต์เปิดขึ้นมา คุณจะเห็นโครงสร้างโปรเจกต์ **Spring Boot** ทั่วไป ประกอบด้วย:
+
+* **โฟลเดอร์ `src/main/java`:** ที่อยู่ของคลาสหลักของแอปพลิเคชัน
+* **โฟลเดอร์ `src/main/resources`:** มีไฟล์ `application.yaml` สำหรับกำหนดค่าต่างๆ
+* **ไฟล์ `process.bpmn`:** ไฟล์ **XML** ที่อธิบายกระบวนการ **BPMN** ของเรา ซึ่งตอนนี้ยังว่างเปล่า
+* **โฟลเดอร์ `src/test`:** มีไฟล์สำหรับทดสอบ
+* **ไฟล์ `pom.xml`:** ที่ระบุ **Dependencies** และ **Plugins** ต่างๆ ที่เราต้องการใช้งาน
+
+เท่านี้ก็เป็นอันเสร็จสิ้นขั้นตอนการสร้างและตั้งค่าแอปพลิเคชัน **Camunda** แล้วครับ แล้วพบกันในบทเรียนหน้า!
+
+
+🌝 run application
+    ขั้นตอนที่ 1: รันแอปพลิเคชัน
+    ขั้นตอนที่ 2: เข้าสู่ระบบ Camunda
+        > เราจะเปิดเบราว์เซอร์และเข้าไปที่ลิงก์ localhost:8080/camunda/app/
+        > จะเห็นหน้าหลักของ Camunda ซึ่งประกอบด้วย 3 ส่วนหลักคือ Cockpit, Tasklist, และ Admin
+    ขั้นตอนที่ 3: เริ่มต้นกระบวนการแรก
+        > Cockpit จะเห็นว่ายังไม่มี Process Instances ที่กำลังทำงานอยู่ แต่เรามี Process Definition และ Deployment อย่างละหนึ่งรายการ
+        > Deployment: คือการนำไฟล์กระบวนการที่เราสร้างขึ้น (ซึ่ง Camunda ได้เตรียมตัวอย่างมาให้) ไปติดตั้งบนเซิร์ฟเวอร์
+        > Process Definitions: คือชื่อกระบวนการของเราที่ชื่อว่า bank-service-application-process
+        ต่อไปเราจะไปที่ Tasklist และคลิกที่ Start Process เราจะเลือกกระบวนการของเรา และใส่ Business Key เช่น 123123 จากนั้นกด Start
+        เมื่อรีเฟรชหน้า เราจะเห็นกระบวนการแรกของเราที่ชื่อว่า Say hello from demo ซึ่งเราสามารถดูประวัติ (History) และไดอะแกรม (Diagram) ได้ และจะเห็นว่าตอนนี้ token ของกระบวนการของเราอยู่ที่ User Task
+    ขั้นตอนที่ 4: ทำงานกับ Task
+        > กลับไปที่หน้าหลัก เราจะเห็น Task ที่ต้องทำ เราต้อง Claim (รับมอบหมาย) Task นี้ก่อน จากนั้นเราสามารถใส่ตัวแปร (Variables) ได้ แต่ในกระบวนการนี้เรายังไม่มีตัวแปรใดๆ ครับ เมื่อเรียบร้อยแล้วก็คลิก Complete Task ได้เลยครับ
+        > เมื่อทำ Task เสร็จแล้ว ก็จะไม่มี Tasks ค้างอยู่ในรายการแล้วครับ
+        > เท่านี้ก็เป็นอันเสร็จสิ้นแล้วครับ แล้วเจอกันในบทเรียนหน้า!
+
+🌝 Dependencies
+    camunda-bom: เป็นไลบรารีที่ช่วยจัดการเวอร์ชันของทุก Dependencies ที่เกี่ยวกับ Camunda
+    camunda-bpm-spring-boot-starter-rest: เพิ่ม REST API ของ Camunda ทำให้เราสามารถจัดการกระบวนการ, Tasks, และตัวแปรต่างๆ ผ่าน HTTP ได้ เช่น การเริ่มต้นกระบวนการ, การรับ Tasks, หรือการทำ Task ให้เสร็จสิ้น
+    camunda-bpm-spring-boot-starter-webapp: ทำให้เราใช้งาน Camunda Web Interface ได้ ซึ่งประกอบด้วย Tasklist, Cockpit, และ Admin UI ทำให้เราสามารถดูสถานะกระบวนการ, ทำ Tasks ให้เสร็จสิ้น และจัดการผู้ใช้ได้
+    camunda-engine-plugin-spin: เพิ่มการรองรับการแปลงข้อมูลแบบซับซ้อน เช่น JSON ทำให้เราสามารถทำงานกับ JSON หรือ Java Objects ที่เป็นตัวแปรในกระบวนการได้
+    camunda-bpm-spring-boot-starter-test: เพิ่มการรองรับการทดสอบกระบวนการ Camunda เช่น การตรวจสอบสถานะการทำงานของกระบวนการหรือ Annotations สำหรับ Tasks และตัวแปรต่างๆ
+    spring-boot-starter-web: เป็น Dependency มาตรฐานของ Spring Boot ที่เพิ่มการรองรับ Web Controllers, Servlets, และ Embedded Tomcat ซึ่งเป็นเซิร์ฟเวอร์ในตัว
+    h2: เชื่อมต่อกับ H2 Database ซึ่งเป็นฐานข้อมูลในหน่วยความจำที่ใช้สำหรับบันทึกข้อมูลในโปรเจกต์นี้
+    spring-boot-starter-jdbc: เป็น Dependency มาตรฐานที่ช่วยในการเชื่อมต่อฐานข้อมูล DataSource และ Connection Pool
+    camunda-spin-core และ camunda-spin-dataformat-json-jackson: สอง Dependencies นี้ทำงานร่วมกันเพื่อเพิ่มการรองรับไลบรารี Spin ของ Camunda กับ JSON ผ่าน Jackson ทำให้เราสามารถเก็บ Objects ในรูปแบบ JSON และใช้ JSON Path Expressions ได้
+    nashorn-core: เป็น JavaScript Engine ที่จำเป็นสำหรับการใช้ Script Task ที่เขียนด้วย JavaScript
+    assertj-core: เป็นไลบรารีที่ช่วยให้การเขียนโค้ดสำหรับทดสอบง่ายขึ้น
+    camunda-bpm-assert-scenario: ขยายการรองรับการทดสอบกระบวนการ Camunda ร่วมกับ JUnit 5
+    Lombok: เป็นไลบรารีที่ช่วยลดการเขียนโค้ดที่ซ้ำซ้อน เช่น การสร้าง Getters, Setters, และ toString ด้วยการใช้ Annotations อย่าง @Data หรือ @Getter
+
+🌝 การตั้งค่าไฟล์ application.yaml
+    🌜 ตั้งชื่อให้กับแอปพลิเคชันของเราก่อน
+        spring:
+            application:
+                name: bank-service-application
+    เป็นการตั้งชื่อให้กับแอปพลิเคชัน Spring ของเรา ซึ่งเป็นแนวทางปฏิบัติที่ดีและช่วยให้ระบุตัวตนของแอปพลิเคชันในระบบบันทึก (logs) ได้ง่ายขึ้น
+    🌜 ต่อไปจะเป็นการตั้งค่าฐานข้อมูล H2 ที่ Camunda เตรียมไว้ให้แล้ว
+        spring:
+            datasource:
+                url: jdbc:h2:file:./camunda-db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+        กำหนดให้ฐานข้อมูล H2 ถูกเก็บไว้ในรูปแบบไฟล์ในเครื่องของเรา ไม่ได้เก็บไว้ในหน่วยความจำ ซึ่งทำให้ข้อมูลอยู่ถาวรแม้จะปิดแอปพลิเคชันไปแล้ว
+    🌜 กำหนดรูปแบบการแปลงข้อมูลเริ่มต้นให้เป็น JSON
+        camunda.bpm:
+            default-serialization-format: application/json
+        เป็นการระบุว่าควรใช้รูปแบบ JSON เป็นค่าเริ่มต้นในการแปลงข้อมูลตัวแปรที่ซับซ้อน เช่น Objects, Lists หรือ Maps ซึ่งจำเป็นสำหรับการทำงานกับตัวแปร JSON และการใช้ Field Expressions
+    🌜 กำหนดระยะเวลาในการเก็บประวัติ (History)
+        camunda.bpm:
+            generic-properties:
+                properties:
+                history-time-to-live: P1D
+        กำหนดให้เก็บประวัติของกระบวนการที่ทำเสร็จแล้วไว้เป็นเวลา 1 วัน (P1D) ซึ่งช่วยควบคุมปริมาณข้อมูลในฐานข้อมูล
+    🌜 ตั้งค่าระดับการบันทึกข้อมูล (logging) เพื่อช่วยในการแก้ไขปัญหาต่างๆ ครับ
+        logging:
+            level:
+                org.camunda.bpm.engine: INFO
+                org.camunda.bpm: INFO
+        กำหนดระดับการบันทึกข้อมูลเป็น INFO สำหรับ Camunda BPM Engine ซึ่งมีประโยชน์อย่างมากในการวิเคราะห์ปัญหาต่างๆ ที่เกิดขึ้นระหว่างการรันกระบวนการ คุณสามารถเปลี่ยนระดับเป็น TRACE หรือ DEBUG เพื่อดูรายละเอียดเพิ่มเติมได้หากต้องการ
+
+🌝 โครงสร้างแพ็กเกจที่จำเป็นสำหรับโปรเจกต์
+    1. โครงสร้างแพ็กเกจหลัก (Main Packages)
+        เราจะเริ่มจากแพ็กเกจหลักในโฟลเดอร์ src/main/java โดยการสร้างแพ็กเกจย่อยดังต่อไปนี้:
+        - com.example.bankservice.controller: สำหรับคลาสที่ทำหน้าที่เป็น Controller เพื่อจัดการคำขอจากเว็บ
+        - com.example.bankservice.model: สำหรับคลาส Model หรือ POJOs ที่ใช้เก็บข้อมูล
+        - com.example.bankservice.service: สำหรับคลาสที่ทำหน้าที่เป็น Service หรือจัดการ Business Logic
+        - com.example.bankservice.util: สำหรับคลาสยูทิลิตี้หรือคลาสช่วยเหลือทั่วไป
+        จากนั้น ให้สร้างแพ็กเกจย่อยเพิ่มเติมภายในแพ็กเกจ service เพื่อใช้สำหรับ Camunda Delegates ซึ่งเป็นคลาสที่ทำหน้าที่จัดการกระบวนการต่างๆ:
+        - com.example.bankservice.service.deposit.delegate: สำหรับกระบวนการฝากเงิน
+        - com.example.bankservice.service.pay.delegate: สำหรับกระบวนการชำระเงิน
+        และเพื่อจัดระเบียบโค้ดใน Delegate ให้ดียิ่งขึ้น ให้สร้างแพ็กเกจย่อยใน deposit.delegate สำหรับส่วนประกอบต่างๆ ในกระบวนการฝากเงิน:
+        - com.example.bankservice.service.deposit.delegate.bank
+        - com.example.bankservice.service.deposit.delegate.client
+    2. โครงสร้างแพ็กเกจทรัพยากร (Resources Packages)
+        ต่อไป เราจะสร้างโครงสร้างในโฟลเดอร์ src/main/resources สำหรับเก็บทรัพยากรต่างๆ ที่เกี่ยวข้องกับ Camunda เช่น ไดอะแกรม, สคริปต์, หรือฟอร์ม:
+        - bpmn: สำหรับไฟล์ BPMN
+        - dmn: สำหรับไฟล์ DMN (Decision Model and Notation)
+        - script: สำหรับไฟล์สคริปต์ที่ใช้ในกระบวนการ
+        - static/forms: สำหรับไฟล์ HTML หรือฟอร์มที่ใช้ใน User Tasks
+        - ภายในแพ็กเกจ bpmn ให้สร้างแพ็กเกจย่อยสำหรับแต่ละกระบวนการ เพื่อให้การจัดเก็บไฟล์ไดอะแกรมเป็นระบบมากขึ้น:
+        - bpmn/configuration: สำหรับไฟล์การตั้งค่า
+        - bpmn/credit: สำหรับกระบวนการสินเชื่อ
+        - bpmn/deposit: สำหรับกระบวนการฝากเงิน
+        - bpmn/main-process: สำหรับกระบวนการหลัก
+        - bpmn/sms-verification: สำหรับกระบวนการยืนยัน SMS
